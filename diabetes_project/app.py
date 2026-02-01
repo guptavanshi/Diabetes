@@ -2,28 +2,19 @@ import streamlit as st
 import numpy as np
 import pickle
 
-# ---------------------------------------------------
-# Page Config
-# ---------------------------------------------------
+
 st.set_page_config(
     page_title="Diabetes Prediction System",
     page_icon="🩺",
     layout="wide"
 )
 
-# ---------------------------------------------------
-# Load Model + Scaler
-# ---------------------------------------------------
 model = pickle.load(open("model.pkl", "rb"))
 scaler = pickle.load(open("scaler.pkl", "rb"))
 
-# ---------------------------------------------------
-# Custom CSS Styling
-# ---------------------------------------------------
 st.markdown("""
 <style>
 
-/* Make all input boxes have white border */
 div[data-baseweb="input"] input {
     border: 2px solid white !important;
     color: white !important;           /* Input text color white */
@@ -33,13 +24,11 @@ div[data-baseweb="input"] {
     border-radius: 8px !important;
 }
 
-/* For number input containers */
 .css-1n543e5, .css-1inwz65, .stNumberInput input {
     color: white !important;
     border: 2px solid white !important;
 }
 
-/* Label text for inputs */
 label p {
     color: white !important;
     font-weight: 500;
@@ -49,15 +38,14 @@ label p {
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------
+
 # Sidebar Navigation
-# ---------------------------------------------------
 st.sidebar.title("🩺 Diabetes Predictor")
 page = st.sidebar.radio("Navigation", ["Home", "Predict", "About"])
 
-# ---------------------------------------------------
+
 # HOME PAGE
-# ---------------------------------------------------
+
 if page == "Home":
 
     home_html = """
@@ -89,9 +77,9 @@ if page == "Home":
 
     st.markdown(home_html, unsafe_allow_html=True)
 
-# ---------------------------------------------------
+
 # PREDICTION PAGE
-# ---------------------------------------------------
+
 elif page == "Predict":
 
     st.title("🩺 Diabetes Risk Prediction")
@@ -122,9 +110,9 @@ elif page == "Predict":
         else:
             st.success("✅ No Diabetes Detected.")
 
-# ---------------------------------------------------
+
 # ABOUT PAGE
-# ---------------------------------------------------
+
 elif page == "About":
 
     about_html = """
@@ -158,3 +146,4 @@ elif page == "About":
     """
 
     st.markdown(about_html, unsafe_allow_html=True)
+
